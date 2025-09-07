@@ -1,0 +1,184 @@
+/**
+ * FilterButtons component styles
+ * Tab-like interface for task filtering
+ */
+
+.filter-buttons {
+  display: flex;
+  background-color: var(--color-bg-secondary);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-xs);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-buttons__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--border-radius-sm);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 40px;
+  flex: 1;
+  position: relative;
+}
+
+.filter-buttons__button:hover:not(:disabled) {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-buttons__button:focus {
+  background-color: var(--color-bg-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+  z-index: 1;
+}
+
+.filter-buttons__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.filter-buttons__button--active {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-sm);
+  transform: none;
+}
+
+.filter-buttons__button--active:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  transform: none;
+}
+
+.filter-buttons__button--active:focus {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+}
+
+.filter-buttons__label {
+  font-weight: var(--font-weight-medium);
+}
+
+.filter-buttons__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  padding: 0 var(--space-xs);
+}
+
+.filter-buttons__button--active .filter-buttons__count {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-text-inverse);
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .filter-buttons {
+    padding: var(--space-xs);
+    gap: var(--space-xs);
+  }
+  
+  .filter-buttons__button {
+    padding: var(--space-sm);
+    font-size: var(--font-size-xs);
+    min-height: 36px;
+  }
+  
+  .filter-buttons__count {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 320px) {
+  .filter-buttons {
+    flex-direction: column;
+  }
+  
+  .filter-buttons__button {
+    flex: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .filter-buttons {
+    border-width: 2px;
+  }
+  
+  .filter-buttons__button {
+    border: 1px solid transparent;
+  }
+  
+  .filter-buttons__button--active {
+    border-color: currentColor;
+  }
+  
+  .filter-buttons__count {
+    background-color: currentColor;
+    color: var(--color-bg-primary);
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .filter-buttons__count {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .filter-buttons__button--active .filter-buttons__count {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Animation for count changes */
+.filter-buttons__count {
+  animation: countUpdate 0.3s ease-out;
+}
+
+@keyframes countUpdate {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Focus indicator for keyboard navigation */
+.filter-buttons__button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Active state for touch devices */
+.filter-buttons__button:active:not(:disabled) {
+  transform: scale(0.98);
+}

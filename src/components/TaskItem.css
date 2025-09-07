@@ -1,0 +1,282 @@
+/**
+ * TaskItem component styles
+ * Interactive task cards with accessibility features
+ */
+
+.task-item {
+  background-color: var(--color-bg-primary);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--space-sm);
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-item:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+}
+
+.task-item--completed {
+  opacity: 0.7;
+  background-color: var(--color-bg-secondary);
+}
+
+.task-item--completed .task-item__text {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-text-muted);
+  text-decoration-thickness: 2px;
+}
+
+.task-item__content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+/* Checkbox */
+.task-item__checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--color-bg-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  margin-top: 2px; /* Align with text baseline */
+}
+
+.task-item__checkbox:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  color: var(--color-text-inverse);
+}
+
+.task-item__checkbox:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.task-item__checkbox[aria-pressed="true"] {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-text-inverse);
+}
+
+.task-item__checkbox-icon {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+/* Text content */
+.task-item__text-container {
+  flex: 1;
+  min-width: 0; /* Prevent overflow */
+}
+
+.task-item__text {
+  display: block;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+  cursor: pointer;
+  padding: var(--space-xs) 0;
+  border-radius: var(--border-radius-sm);
+  transition: background-color var(--transition-fast);
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+.task-item__text:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.task-item__text:focus {
+  background-color: var(--color-bg-secondary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.task-item__meta {
+  margin-top: var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.task-item__date {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* Edit form */
+.task-item__edit-form {
+  position: relative;
+}
+
+.task-item__edit-input {
+  width: 100%;
+  padding: var(--space-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-base);
+  background-color: var(--color-bg-primary);
+  transition: all var(--transition-fast);
+  resize: none;
+  min-height: 40px;
+}
+
+.task-item__edit-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+  outline: none;
+}
+
+.task-item__edit-input--error {
+  border-color: var(--color-error);
+}
+
+.task-item__edit-input--error:focus {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.task-item__error {
+  margin-top: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background-color: #fef2f2;
+  border: var(--border-width) solid var(--color-error);
+  border-radius: var(--border-radius-sm);
+  color: #991b1b;
+  font-size: var(--font-size-xs);
+}
+
+/* Action buttons */
+.task-item__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.task-item__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--border-radius-sm);
+  background-color: transparent;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+}
+
+.task-item__action:hover:not(:disabled) {
+  background-color: var(--color-bg-secondary);
+  transform: scale(1.1);
+}
+
+.task-item__action:focus {
+  background-color: var(--color-bg-secondary);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.task-item__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.task-item__action--edit:hover:not(:disabled) {
+  background-color: #e3f2fd;
+  color: var(--color-info);
+}
+
+.task-item__action--delete:hover:not(:disabled) {
+  background-color: #fef2f2;
+  color: var(--color-error);
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .task-item__content {
+    padding: var(--space-sm);
+    gap: var(--space-sm);
+  }
+  
+  .task-item__actions {
+    flex-direction: row;
+    gap: var(--space-xs);
+  }
+  
+  .task-item__action {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .task-item__text {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .task-item {
+    border-width: 2px;
+  }
+  
+  .task-item__checkbox {
+    border-width: 2px;
+  }
+  
+  .task-item__edit-input {
+    border-width: 2px;
+  }
+  
+  .task-item__error {
+    background-color: transparent;
+    border-width: 2px;
+  }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .task-item__action--edit:hover:not(:disabled) {
+    background-color: #1e3a8a;
+  }
+  
+  .task-item__action--delete:hover:not(:disabled) {
+    background-color: #7f1d1d;
+  }
+  
+  .task-item__error {
+    background-color: #422006;
+    border-color: var(--color-warning);
+    color: #fbbf24;
+  }
+}
+
+/* Animation for task completion */
+.task-item--completed .task-item__content {
+  animation: taskComplete 0.5s ease-out;
+}
+
+@keyframes taskComplete {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
