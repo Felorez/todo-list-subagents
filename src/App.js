@@ -1,6 +1,7 @@
 /**
  * Main App component - Mini ToDo Application
  * Features: Complete task management, filtering, persistence, accessibility
+ * Extra: Filter state, Derived state, Error handling
  */
 
 import React, { useState, useMemo } from 'react';
